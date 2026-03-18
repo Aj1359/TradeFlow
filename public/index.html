@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TradeFlow - Next-generation payment & transaction API">
+    <title>TradeFlow Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>TradeFlow <span class="badge">Live</span></h1>
+            <p>Next-generation payment & transaction API</p>
+        </header>
+
+        <main class="grid">
+            <!-- Create User Panel -->
+            <section class="glass-panel" id="sectionCreate">
+                <h2>Create Account</h2>
+                <form id="createUserForm">
+                    <div class="input-group">
+                        <label for="newUserName">Full Name</label>
+                        <input type="text" id="newUserName" placeholder="e.g. Satoshi Nakamoto" required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="newUserBalance">Initial Balance ($)</label>
+                        <input type="number" id="newUserBalance" placeholder="500.00" value="500.00" min="0" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Create User</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Check Balance Panel -->
+            <section class="glass-panel" id="sectionBalance">
+                <h2>Check Balance</h2>
+                <form id="checkBalanceForm">
+                    <div class="input-group">
+                        <label for="balanceUserId">User ID</label>
+                        <input type="text" id="balanceUserId" placeholder="UUID format (e.g. 123e4567...)" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-secondary">
+                        <span class="btn-text">Get Details</span>
+                    </button>
+                    <div class="result" id="balanceResult"></div>
+                </form>
+            </section>
+
+            <!-- Transfer Panel -->
+            <section class="glass-panel span-full" id="sectionTransfer">
+                <h2>Transfer Funds</h2>
+                <form id="transferForm" class="transfer-layout">
+                    <div class="input-group col">
+                        <label for="senderId">Sender ID</label>
+                        <input type="text" id="senderId" placeholder="Sender UUID" required autocomplete="off">
+                    </div>
+                    <div class="icon-indicator">➔</div>
+                    <div class="input-group col">
+                        <label for="receiverId">Receiver ID</label>
+                        <input type="text" id="receiverId" placeholder="Receiver UUID" required autocomplete="off">
+                    </div>
+                    <div class="input-group col-small">
+                        <label for="transferAmount">Amount ($)</label>
+                        <input type="number" id="transferAmount" placeholder="100.00" min="0.01" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary span-btn" id="transferBtn">
+                        <span class="btn-text">Execute Secure Transfer</span>
+                    </button>
+                </form>
+                <div class="result" id="transferResult"></div>
+            </section>
+        </main>
+        
+        <!-- Toast Notification Area -->
+        <div id="toastContainer" aria-live="polite"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
